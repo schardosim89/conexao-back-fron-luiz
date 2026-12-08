@@ -1,0 +1,125 @@
+:root {
+  --library-accent: #146c5f;
+  --library-ink: #17202a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--library-ink);
+}
+
+.navbar-brand {
+  line-height: 1.15;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  background: var(--bs-tertiary-bg);
+}
+
+.intro-panel {
+  border-radius: 0.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #ffffff;
+  box-shadow: var(--bs-box-shadow-sm);
+}
+
+.eyebrow {
+  margin-bottom: 0.35rem;
+  color: var(--library-accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.metric-card {
+  min-height: 132px;
+}
+
+.metric-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--bs-success-bg-subtle);
+  color: var(--library-accent);
+  font-weight: 800;
+}
+
+.empty-state {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  color: var(--bs-secondary-color);
+  text-align: center;
+  background:
+    linear-gradient(90deg, transparent 49px, var(--bs-border-color) 50px),
+    linear-gradient(transparent 49px, var(--bs-border-color) 50px);
+  background-size: 50px 50px;
+}
+
+.contract-row {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.7fr) minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+.contract-row:last-child {
+  border-bottom: 0;
+}
+
+.list-group-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+}
+
+.list-group-item p {
+  margin: 0.25rem 0 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.book-cover {
+  width: 56px;
+  height: 72px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 0.35rem;
+  background: var(--bs-success-bg-subtle);
+  color: var(--library-accent);
+  font-weight: 800;
+}
+
+code {
+  color: #0f5132;
+  background: #d1e7dd;
+  border-radius: 0.35rem;
+  padding: 0.15rem 0.4rem;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .contract-row,
+  .list-group-item {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
+}

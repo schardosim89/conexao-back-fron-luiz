@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Locação | Template Front-end</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bg-body-tertiary">
+    <header class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+      <div class="container-xxl py-2">
+        <a class="navbar-brand fw-bold" href="#dashboard">
+          <span class="d-block small text-success text-uppercase"
+            >Template Front-end</span
+          >
+          Sistema de Locação API v1
+        </a>
+        <span id="api-status" class="badge text-bg-secondary ms-lg-2 me-auto"
+          >Verificando API...</span
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#main-nav"
+          aria-controls="main-nav"
+          aria-expanded="false"
+          aria-label="Abrir navegação"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <nav id="main-nav" class="collapse navbar-collapse justify-content-end">
+          <div class="navbar-nav gap-lg-2">
+            <a class="nav-link rounded px-3" href="#login">Login</a>
+            <a class="nav-link rounded px-3" href="#dashboard">Dashboard</a>
+            <a class="nav-link rounded px-3" href="#itens">Itens</a>
+            <a class="nav-link rounded px-3" href="#reservas">Reservas</a>
+            <a id="nav-admin" class="nav-link rounded px-3 d-none" href="#admin"
+              >Admin</a
+            >
+            <a class="nav-link rounded px-3" href="#contrato">Contrato API</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container-xxl py-4 py-lg-5">
+      <!-- ================= LOGIN ================= -->
+      <section id="login" class="mb-5">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-12 col-lg-7">
+            <div class="intro-panel h-100">
+              <p class="eyebrow">Contrato: POST /auth/login + GET /auth/me</p>
+              <h1 class="display-6 fw-bold mb-3">
+                Template pronto para integrar com a API da aula.
+              </h1>
+              <p class="lead text-secondary mb-4">
+                A tela usa os recursos genéricos da API: tenants, categorias,
+                itens, usuários e reservas (bookings). Os <code>fetch</code> de
+                <code>js/api.js</code> estão com campos em branco para você
+                completar.
+              </p>
+              <div class="row g-3" id="login-summary"></div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-5">
+            <form id="form-login" class="card border-0 shadow-sm h-100">
+              <div class="card-header bg-white">
+                <h2 class="h5 mb-0">Acesso do usuário</h2>
+              </div>
+              <div class="card-body d-grid gap-3">
+                <label class="form-label">
+                  Usuário
+                  <input
+                    class="form-control"
+                    name="username"
+                    type="text"
+                    value="festa_admin"
+                    autocomplete="username"
+                    required
+                  />
+                </label>
+                <label class="form-label">
+                  Senha
+                  <input
+                    class="form-control"
+                    name="password"
+                    type="password"
+                    value="senha123"
+                    autocomplete="current-password"
+                    required
+                  />
+                </label>
+                <button class="btn btn-success" type="submit">Entrar</button>
+                <p class="small text-secondary mb-0">
+                  Usuários do <code>seed.sql</code> (senha <code>senha123</code>):
+                  <code>festa_admin</code>, <code>festa_locador</code>,
+                  <code>festa_cliente</code>. O login já está implementado em
+                  <code>js/api.js</code> e serve de exemplo. Os demais métodos têm lacunas
+                  <code>TODO [ALUNO]</code>; enquanto estiverem em branco, a tela
+                  usa dados de demonstração e o console avisa o que falta.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DASHBOARD ================= -->
+      <section id="dashboard" class="mb-5">
+        <div
+          class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-3"
+        >
+          <div>
+            <p class="eyebrow">Dados: GET /items/ e GET /bookings/?tenant_id=</p>
+            <h2 class="h1 mb-2">Dashboard</h2>
+            <p class="text-secondary mb-0">
+              Os cards são calculados no front a partir das listas que a API
+              devolve.
+            </p>
+          </div>
+          <span
+            id="tenant-label"
+            class="badge text-bg-success align-self-start fs-6"
+            >Tenant</span
+          >
+        </div>
+
+        <div id="dashboard-stats" class="row g-3 mb-4"></div>
+
+        <div class="row g-4">
+          <div class="col-12 col-xl-7">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-header bg-white">
+                <h3 class="h5 mb-0">Últimas reservas</h3>
+              </div>
+              <div
+                id="lista-atividades"
+                class="list-group list-group-flush"
+              ></div>
+            </div>
+          </div>
+          <div class="col-12 col-xl-5">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-header bg-white">
+                <h3 class="h5 mb-0">Próximas reservas</h3>
+              </div>
+              <div
+                id="lista-proximas"
+                class="list-group list-group-flush"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ITENS ================= -->
+      <section id="itens" class="mb-5">
+        <div class="mb-3">
+          <p class="eyebrow">Contrato: GET /items/ e GET /categories/</p>
+          <h2 class="h1 mb-2">Catálogo de itens</h2>
+          <p class="text-secondary mb-0">
+            Lista os itens do tenant atual. Busca e filtros são aplicados no
+            front.
+          </p>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-6 col-xl-4">
+            <label class="form-label" for="busca-item">Buscar item</label>
+            <input
+              class="form-control"
+              id="busca-item"
+              type="search"
+              placeholder="Nome, slug ou categoria"
+            />
+          </div>
+          <div class="col-12 col-md-6 col-xl-4">
+            <label class="form-label" for="filtro-categoria">Categoria</label>
+            <select class="form-select" id="filtro-categoria"></select>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4">
+            <label class="form-label" for="filtro-status">Status</label>
+            <select class="form-select" id="filtro-status">
+              <option value="">Todos</option>
+              <option value="available">Disponível</option>
+              <option value="unavailable">Indisponível</option>
+              <option value="maintenance">Manutenção</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-start">
+          <div class="col-12 col-xl-8">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white">
+                <h3 class="h5 mb-0">Itens</h3>
+              </div>
+              <div id="lista-itens" class="list-group list-group-flush"></div>
+            </div>
+          </div>
+          <div class="col-12 col-xl-4">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white">
+                <h3 class="h5 mb-0">Detalhe do item</h3>
+              </div>
+              <div id="detalhe-item" class="card-body"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RESERVAS ================= -->
+      <section id="reservas" class="mb-5">
+        <div class="mb-3">
+          <p class="eyebrow">
+            Contrato: POST /bookings/, PATCH /bookings/{id} e
+            /confirm | /cancel | /complete
+          </p>
+          <h2 class="h1 mb-2">Reservas</h2>
+          <p class="text-secondary mb-0">
+            Cada reserva é uma booking: liga um item a um usuário, da retirada
+            (start_at) até a devolução (end_at).
+          </p>
+        </div>
+
+        <div class="row g-4 align-items-start">
+          <div class="col-12 col-xl-5">
+            <form id="form-reserva" class="card border-0 shadow-sm">
+              <div
+                class="card-header bg-white d-flex justify-content-between align-items-center gap-2"
+              >
+                <h3 class="h5 mb-0" data-form-title>Nova reserva</h3>
+                <code class="small" data-form-route>POST /bookings/</code>
+              </div>
+              <div class="card-body d-grid gap-3">
+                <label class="form-label">
+                  Item
+                  <select
+                    class="form-select"
+                    name="item_id"
+                    id="select-item"
+                    data-create-only
+                    required
+                  ></select>
+                </label>
+                <label class="form-label">
+                  ID do usuário (user_id)
+                  <input
+                    class="form-control"
+                    name="user_id"
+                    type="number"
+                    min="1"
+                    placeholder="Vazio = usuário logado"
+                    data-create-only
+                  />
+                </label>
+                <label class="form-label">
+                  Retirada (start_at)
+                  <input
+                    class="form-control"
+                    name="start_at"
+                    type="datetime-local"
+                    required
+                  />
+                </label>
+                <label class="form-label">
+                  Devolução (end_at)
+                  <input
+                    class="form-control"
+                    name="end_at"
+                    type="datetime-local"
+                    required
+                  />
+                </label>
+                <label class="form-label">
+                  Observações
+                  <input class="form-control" name="notes" maxlength="500" />
+                </label>
+                <p class="small text-secondary mb-0">
+                  O valor e o status são definidos pelo servidor. Na edição só
+                  datas e observações mudam (e só enquanto estiver pendente).
+                </p>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-success" type="submit" data-submit>
+                    Criar reserva
+                  </button>
+                  <button
+                    class="btn btn-outline-secondary d-none"
+                    type="button"
+                    data-cancel-edit="booking"
+                  >
+                    Cancelar edição
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="col-12 col-xl-7">
+            <div class="card border-0 shadow-sm">
+              <div
+                class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2"
+              >
+                <h3 class="h5 mb-0">Reservas registradas</h3>
+                <div class="d-flex gap-2">
+                  <select
+                    class="form-select form-select-sm"
+                    id="filtro-reserva-status"
+                    aria-label="Filtrar por status"
+                  >
+                    <option value="">Todos os status</option>
+                    <option value="pending">Pendente</option>
+                    <option value="confirmed">Confirmada</option>
+                    <option value="cancelled">Cancelada</option>
+                    <option value="completed">Concluída</option>
+                  </select>
+                  <select
+                    class="form-select form-select-sm"
+                    id="filtro-reserva-item"
+                    aria-label="Filtrar por item"
+                  ></select>
+                </div>
+              </div>
+              <div
+                id="lista-reservas"
+                class="list-group list-group-flush"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ADMIN (so aparece para role admin) ================= -->
+      <section id="admin" class="mb-5 d-none">
+        <div
+          class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-3"
+        >
+          <div>
+            <p class="eyebrow">
+              Só admin: /tenants/, /categories/, /items/, /users/ e /logs/
+            </p>
+            <h2 class="h1 mb-2">Painel administrativo</h2>
+            <p class="text-secondary mb-0">
+              O admin é global: escolha o tenant em que vai trabalhar. Os
+              cadastros abaixo usam o <code>tenant_id</code> dele.
+            </p>
+          </div>
+          <div class="admin-tenant-picker">
+            <label class="form-label" for="admin-tenant-select"
+              >Tenant ativo</label
+            >
+            <select class="form-select" id="admin-tenant-select"></select>
+          </div>
+        </div>
+
+        <ul class="nav nav-tabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              data-bs-toggle="tab"
+              data-bs-target="#tab-tenants"
+              type="button"
+              role="tab"
+            >
+              Tenants
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              data-bs-toggle="tab"
+              data-bs-target="#tab-categorias"
+              type="button"
+              role="tab"
+            >
+              Categorias
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              data-bs-toggle="tab"
+              data-bs-target="#tab-itens"
+              type="button"
+              role="tab"
+            >
+              Itens
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              data-bs-toggle="tab"
+              data-bs-target="#tab-usuarios"
+              type="button"
+              role="tab"
+            >
+              Usuários
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              data-bs-toggle="tab"
+              data-bs-target="#tab-logs"
+              type="button"
+              role="tab"
+            >
+              Logs
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content admin-tabs shadow-sm">
+          <!-- ---------- TENANTS ---------- -->
+          <div class="tab-pane fade show active" id="tab-tenants" role="tabpanel">
+            <div class="row g-4 align-items-start">
+              <div class="col-12 col-xl-5">
+                <form id="form-tenant" class="card border-0 bg-body-tertiary">
+                  <div
+                    class="card-header bg-transparent d-flex justify-content-between align-items-center gap-2"
+                  >
+                    <h3 class="h6 mb-0" data-form-title>Novo tenant</h3>
+                    <code class="small" data-form-route>POST /tenants/</code>
+                  </div>
+                  <div class="card-body row g-3">
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="tenant-name">Nome</label>
+                      <input
+                        class="form-control"
+                        id="tenant-name"
+                        name="name"
+                        maxlength="100"
+                        required
+                      />
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="tenant-slug">Slug</label>
+                      <input
+                        class="form-control"
+                        id="tenant-slug"
+                        name="slug"
+                        maxlength="100"
+                        placeholder="Vazio = gerado do nome"
+                      />
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="tenant-domain"
+                        >Domínio</label
+                      >
+                      <input
+                        class="form-control"
+                        id="tenant-domain"
+                        name="domain"
+                        maxlength="255"
+                        placeholder="opcional"
+                      />
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="tenant-logo"
+                        >URL do logo</label
+                      >
+                      <input
+                        class="form-control"
+                        id="tenant-logo"
+                        name="logo_url"
+                        type="url"
+                        maxlength="500"
+                        placeholder="opcional"
+                      />
+                    </div>
+                    <div class="col-4">
+                      <label class="form-label" for="tenant-currency"
+                        >Moeda</label
+                      >
+                      <input
+                        class="form-control"
+                        id="tenant-currency"
+                        name="currency"
+                        maxlength="3"
+                        value="BRL"
+                        required
+                      />
+                    </div>
+                    <div class="col-8">
+                      <label class="form-label" for="tenant-timezone"
+                        >Fuso horário</label
+                      >
+                      <input
+                        class="form-control"
+                        id="tenant-timezone"
+                        name="timezone"
+                        maxlength="60"
+                        value="America/Sao_Paulo"
+                        required
+                      />
+                    </div>
+                    <div class="col-4">
+                      <label class="form-label" for="tenant-language"
+                        >Idioma</label
+                      >
+                      <input
+                        class="form-control"
+                        id="tenant-language"
+                        name="language"
+                        maxlength="10"
+                        value="pt-BR"
+                        required
+                      />
+                    </div>
+                    <div class="col-8 d-none" data-edit-only>
+                      <label class="form-label" for="tenant-status"
+                        >Status</label
+                      >
+                      <select
+                        class="form-select"
+                        id="tenant-status"
+                        name="status"
+                      >
+                        <option value="active">Ativo</option>
+                        <option value="inactive">Inativo</option>
+                      </select>
+                    </div>
+                    <div class="col-4">
+                      <label class="form-label" for="tenant-min-hours"
+                        >Mín. horas</label
+                      >
+                      <input
+                        class="form-control"
+                        id="tenant-min-hours"
+                        name="min_rental_hours"
+                        type="number"
+                        min="1"
+                        value="2"
+                        required
+                      />
+                    </div>
+                    <div class="col-4">
+                      <label class="form-label" for="tenant-max-days"
+                        >Máx. dias</label
+                      >
+                      <input
+                        class="form-control"
+                        id="tenant-max-days"
+                        name="max_rental_days"
+                        type="number"
+                        min="1"
+                        value="30"
+                        required
+                      />
+                    </div>
+                    <div class="col-4">
+                      <label class="form-label" for="tenant-advance"
+                        >Antecedência (dias)</label
+                      >
+                      <input
+                        class="form-control"
+                        id="tenant-advance"
+                        name="advance_booking_days"
+                        type="number"
+                        min="0"
+                        value="90"
+                        required
+                      />
+                    </div>
+                    <div class="col-12 d-flex gap-2">
+                      <button class="btn btn-success" type="submit" data-submit>
+                        Criar tenant
+                      </button>
+                      <button
+                        class="btn btn-outline-secondary d-none"
+                        type="button"
+                        data-cancel-edit="tenant"
+                      >
+                        Cancelar edição
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <div class="col-12 col-xl-7">
+                <div class="card border-0 shadow-sm">
+                  <div
+                    class="card-header bg-white d-flex justify-content-between align-items-center"
+                  >
+                    <h3 class="h6 mb-0">Tenants cadastrados</h3>
+                    <code class="small">GET /tenants/</code>
+                  </div>
+                  <div
+                    id="lista-tenants"
+                    class="list-group list-group-flush"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------- CATEGORIAS ---------- -->
+          <div class="tab-pane fade" id="tab-categorias" role="tabpanel">
+            <div class="row g-4 align-items-start">
+              <div class="col-12 col-xl-5">
+                <form id="form-categoria" class="card border-0 bg-body-tertiary">
+                  <div
+                    class="card-header bg-transparent d-flex justify-content-between align-items-center gap-2"
+                  >
+                    <h3 class="h6 mb-0" data-form-title>Nova categoria</h3>
+                    <code class="small" data-form-route>POST /categories/</code>
+                  </div>
+                  <div class="card-body row g-3">
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="categoria-name"
+                        >Nome</label
+                      >
+                      <input
+                        class="form-control"
+                        id="categoria-name"
+                        name="name"
+                        maxlength="100"
+                        required
+                      />
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="categoria-slug"
+                        >Slug</label
+                      >
+                      <input
+                        class="form-control"
+                        id="categoria-slug"
+                        name="slug"
+                        maxlength="100"
+                        placeholder="Vazio = gerado do nome"
+                      />
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="categoria-parent"
+                        >Categoria pai</label
+                      >
+                      <select
+                        class="form-select"
+                        id="categoria-parent"
+                        name="parent_id"
+                      ></select>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="categoria-description"
+                        >Descrição</label
+                      >
+                      <textarea
+                        class="form-control"
+                        id="categoria-description"
+                        name="description"
+                        maxlength="500"
+                        rows="2"
+                      ></textarea>
+                    </div>
+                    <p class="small text-secondary mb-0">
+                      Só dá para remover categoria sem itens e sem subcategorias
+                      (senão a API responde 409).
+                    </p>
+                    <div class="col-12 d-flex gap-2">
+                      <button class="btn btn-success" type="submit" data-submit>
+                        Criar categoria
+                      </button>
+                      <button
+                        class="btn btn-outline-secondary d-none"
+                        type="button"
+                        data-cancel-edit="category"
+                      >
+                        Cancelar edição
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <div class="col-12 col-xl-7">
+                <div class="card border-0 shadow-sm">
+                  <div
+                    class="card-header bg-white d-flex justify-content-between align-items-center"
+                  >
+                    <h3 class="h6 mb-0">Categorias do tenant</h3>
+                    <code class="small">GET /categories/</code>
+                  </div>
+                  <div
+                    id="lista-categorias"
+                    class="list-group list-group-flush"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------- ITENS ---------- -->
+          <div class="tab-pane fade" id="tab-itens" role="tabpanel">
+            <div class="row g-4 align-items-start">
+              <div class="col-12 col-xl-5">
+                <form id="form-item" class="card border-0 bg-body-tertiary">
+                  <div
+                    class="card-header bg-transparent d-flex justify-content-between align-items-center gap-2"
+                  >
+                    <h3 class="h6 mb-0" data-form-title>Novo item</h3>
+                    <code class="small" data-form-route>POST /items/</code>
+                  </div>
+                  <div class="card-body row g-3">
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="item-name">Nome</label>
+                      <input
+                        class="form-control"
+                        id="item-name"
+                        name="name"
+                        maxlength="150"
+                        required
+                      />
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="item-slug">Slug</label>
+                      <input
+                        class="form-control"
+                        id="item-slug"
+                        name="slug"
+                        maxlength="150"
+                        placeholder="Vazio = gerado do nome"
+                      />
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="item-category"
+                        >Categoria</label
+                      >
+                      <select
+                        class="form-select"
+                        id="item-category"
+                        name="category_id"
+                      ></select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="item-owner"
+                        >Responsável (owner)</label
+                      >
+                      <select
+                        class="form-select"
+                        id="item-owner"
+                        name="owner_id"
+                      ></select>
+                    </div>
+                    <div class="col-6 col-md-4">
+                      <label class="form-label" for="item-daily"
+                        >Preço/dia</label
+                      >
+                      <input
+                        class="form-control"
+                        id="item-daily"
+                        name="daily_price"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value="0.00"
+                        required
+                      />
+                    </div>
+                    <div class="col-6 col-md-4">
+                      <label class="form-label" for="item-hourly"
+                        >Preço/hora</label
+                      >
+                      <input
+                        class="form-control"
+                        id="item-hourly"
+                        name="hourly_price"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        placeholder="opcional"
+                      />
+                    </div>
+                    <div class="col-12 col-md-4 d-none" data-edit-only>
+                      <label class="form-label" for="item-status">Status</label>
+                      <select
+                        class="form-select"
+                        id="item-status"
+                        name="status"
+                      >
+                        <option value="available">Disponível</option>
+                        <option value="unavailable">Indisponível</option>
+                        <option value="maintenance">Manutenção</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="item-image"
+                        >URL da imagem</label
+                      >
+                      <input
+                        class="form-control"
+                        id="item-image"
+                        name="image_url"
+                        type="url"
+                        maxlength="500"
+                        placeholder="opcional"
+                      />
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="item-description"
+                        >Descrição</label
+                      >
+                      <textarea
+                        class="form-control"
+                        id="item-description"
+                        name="description"
+                        maxlength="1000"
+                        rows="2"
+                      ></textarea>
+                    </div>
+                    <div class="col-12 d-none" data-edit-only>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          id="item-active"
+                          name="is_active"
+                          type="checkbox"
+                        />
+                        <label class="form-check-label" for="item-active"
+                          >Item ativo (is_active)</label
+                        >
+                      </div>
+                    </div>
+                    <div class="col-12 d-flex gap-2">
+                      <button class="btn btn-success" type="submit" data-submit>
+                        Criar item
+                      </button>
+                      <button
+                        class="btn btn-outline-secondary d-none"
+                        type="button"
+                        data-cancel-edit="item"
+                      >
+                        Cancelar edição
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <div class="col-12 col-xl-7">
+                <div class="card border-0 shadow-sm">
+                  <div
+                    class="card-header bg-white d-flex justify-content-between align-items-center"
+                  >
+                    <h3 class="h6 mb-0">Itens do tenant</h3>
+                    <code class="small">GET /items/</code>
+                  </div>
+                  <div
+                    id="lista-admin-itens"
+                    class="list-group list-group-flush"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------- USUARIOS ---------- -->
+          <div class="tab-pane fade" id="tab-usuarios" role="tabpanel">
+            <div class="row g-4 align-items-start">
+              <div class="col-12 col-xl-5">
+                <form id="form-usuario" class="card border-0 bg-body-tertiary">
+                  <div
+                    class="card-header bg-transparent d-flex justify-content-between align-items-center gap-2"
+                  >
+                    <h3 class="h6 mb-0" data-form-title>Novo usuário</h3>
+                    <code class="small" data-form-route>POST /users/</code>
+                  </div>
+                  <div class="card-body row g-3">
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="usuario-username"
+                        >Usuário</label
+                      >
+                      <input
+                        class="form-control"
+                        id="usuario-username"
+                        name="username"
+                        minlength="3"
+                        maxlength="50"
+                        autocomplete="off"
+                        required
+                      />
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="usuario-password"
+                        >Senha</label
+                      >
+                      <input
+                        class="form-control"
+                        id="usuario-password"
+                        name="password"
+                        type="password"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required
+                      />
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="usuario-role">Perfil</label>
+                      <select
+                        class="form-select"
+                        id="usuario-role"
+                        name="role"
+                      >
+                        <option value="cliente">cliente</option>
+                        <option value="locador">locador</option>
+                      </select>
+                    </div>
+                    <div class="col-12 col-md-6 d-none" data-edit-only>
+                      <div class="form-check mt-md-4 pt-md-2">
+                        <input
+                          class="form-check-input"
+                          id="usuario-active"
+                          name="is_active"
+                          type="checkbox"
+                        />
+                        <label class="form-check-label" for="usuario-active"
+                          >Usuário ativo (is_active)</label
+                        >
+                      </div>
+                    </div>
+                    <p class="small text-secondary mb-0">
+                      O usuário é criado no tenant ativo (o
+                      <code>tenant_id</code> é obrigatório). Pela API o admin só
+                      cria <code>locador</code> ou <code>cliente</code>. Na edição,
+                      deixe a senha vazia para mantê-la.
+                    </p>
+                    <div class="col-12 d-flex gap-2">
+                      <button class="btn btn-success" type="submit" data-submit>
+                        Criar usuário
+                      </button>
+                      <button
+                        class="btn btn-outline-secondary d-none"
+                        type="button"
+                        data-cancel-edit="user"
+                      >
+                        Cancelar edição
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <div class="col-12 col-xl-7">
+                <div class="card border-0 shadow-sm">
+                  <div
+                    class="card-header bg-white d-flex justify-content-between align-items-center"
+                  >
+                    <h3 class="h6 mb-0">Usuários do tenant</h3>
+                    <code class="small">GET /users/</code>
+                  </div>
+                  <div
+                    id="lista-usuarios"
+                    class="list-group list-group-flush"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---------- LOGS ---------- -->
+          <div class="tab-pane fade" id="tab-logs" role="tabpanel">
+            <p class="text-secondary">
+              Cada requisição que chega na API fica registrada. Faça uma ação na
+              tela, clique em <strong>Atualizar</strong> e veja o pedido que o
+              front enviou. <code>GET /logs/</code>
+            </p>
+            <form id="form-logs" class="row g-2 align-items-end mb-3">
+              <div class="col-6 col-md-4 col-xl-2">
+                <label class="form-label" for="log-username">Usuário</label>
+                <input
+                  class="form-control form-control-sm"
+                  id="log-username"
+                  name="username"
+                />
+              </div>
+              <div class="col-6 col-md-4 col-xl-1">
+                <label class="form-label" for="log-method">Método</label>
+                <select
+                  class="form-select form-select-sm"
+                  id="log-method"
+                  name="method"
+                ></select>
+              </div>
+              <div class="col-6 col-md-4 col-xl-2">
+                <label class="form-label" for="log-path">Path</label>
+                <input
+                  class="form-control form-control-sm"
+                  id="log-path"
+                  name="path"
+                  placeholder="/items"
+                />
+              </div>
+              <div class="col-6 col-md-3 col-xl-1">
+                <label class="form-label" for="log-status">Status</label>
+                <input
+                  class="form-control form-control-sm"
+                  id="log-status"
+                  name="status_code"
+                  type="number"
+                  min="100"
+                  max="599"
+                />
+              </div>
+              <div class="col-6 col-md-3 col-xl-2">
+                <label class="form-label" for="log-start">De</label>
+                <input
+                  class="form-control form-control-sm"
+                  id="log-start"
+                  name="start"
+                  type="datetime-local"
+                />
+              </div>
+              <div class="col-6 col-md-3 col-xl-2">
+                <label class="form-label" for="log-end">Até</label>
+                <input
+                  class="form-control form-control-sm"
+                  id="log-end"
+                  name="end"
+                  type="datetime-local"
+                />
+              </div>
+              <div class="col-6 col-md-3 col-xl-1">
+                <label class="form-label" for="log-limit">Por página</label>
+                <select
+                  class="form-select form-select-sm"
+                  id="log-limit"
+                  name="limit"
+                >
+                  <option value="10">10</option>
+                  <option value="20" selected>20</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                </select>
+              </div>
+              <div class="col-12 col-xl-1 d-flex gap-2">
+                <button class="btn btn-success btn-sm flex-fill" type="submit">
+                  Atualizar
+                </button>
+                <button
+                  class="btn btn-outline-secondary btn-sm"
+                  type="reset"
+                  title="Limpar filtros"
+                >
+                  &times;
+                </button>
+              </div>
+            </form>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle log-table mb-0">
+                <thead>
+                  <tr>
+                    <th>Horário</th>
+                    <th>Usuário</th>
+                    <th>Método</th>
+                    <th>Path</th>
+                    <th>Status</th>
+                    <th class="text-end">Duração</th>
+                  </tr>
+                </thead>
+                <tbody id="lista-logs"></tbody>
+              </table>
+            </div>
+            <div
+              class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3"
+            >
+              <span id="logs-info" class="small text-secondary"></span>
+              <div class="btn-group">
+                <button
+                  id="logs-prev"
+                  class="btn btn-outline-secondary btn-sm"
+                  type="button"
+                >
+                  Anterior
+                </button>
+                <button
+                  id="logs-next"
+                  class="btn btn-outline-secondary btn-sm"
+                  type="button"
+                >
+                  Próxima
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CONTRATO ================= -->
+      <section id="contrato" class="card border-0 shadow-sm">
+        <div class="card-header bg-white">
+          <p class="eyebrow">Contrato do back-end</p>
+          <h2 class="h1 mb-2">API de locação</h2>
+          <p class="text-secondary mb-0">
+            Endpoints usados em <code>js/api.js</code> (FastAPI em
+            <code>http://127.0.0.1:8000</code>, sem prefixo). Documentação
+            interativa em <code>/docs</code>.
+          </p>
+        </div>
+        <div class="card-body">
+          <div class="contract-row">
+            <strong>Health-check</strong>
+            <span><code>GET /health-check/</code></span>
+          </div>
+          <div class="contract-row">
+            <strong>Login</strong>
+            <span
+              ><code>POST /auth/login</code>, <code>GET /auth/me</code></span
+            >
+          </div>
+          <div class="contract-row">
+            <strong>Tenants</strong>
+            <span
+              ><code>GET /tenants/</code>, <code>GET /tenants/{tenant_id}</code>,
+              <code>POST /tenants/</code>, <code>PATCH /tenants/{tenant_id}</code>,
+              <code>DELETE /tenants/{tenant_id}</code> (desativa)</span
+            >
+          </div>
+          <div class="contract-row">
+            <strong>Categorias</strong>
+            <span
+              ><code>GET /categories/?tenant_id=</code>,
+              <code>GET | PATCH | DELETE /categories/{id}</code>,
+              <code>POST /categories/</code></span
+            >
+          </div>
+          <div class="contract-row">
+            <strong>Itens</strong>
+            <span
+              ><code>GET /items/?tenant_id=&amp;category_id=</code>,
+              <code>GET | PATCH /items/{id}</code>, <code>POST /items/</code>,
+              <code>DELETE /items/{id}</code> (desativa)</span
+            >
+          </div>
+          <div class="contract-row">
+            <strong>Usuários</strong>
+            <span
+              ><code>GET /users/?tenant_id=</code>,
+              <code>GET | PATCH /users/{id}</code>, <code>POST /users/</code>,
+              <code>DELETE /users/{id}</code> (desativa)</span
+            >
+          </div>
+          <div class="contract-row">
+            <strong>Reservas (bookings)</strong>
+            <span
+              ><code>GET /bookings/?tenant_id=&amp;item_id=&amp;user_id=&amp;booking_status=</code>,
+              <code>GET /bookings/availability</code>,
+              <code>POST /bookings/</code>,
+              <code>GET /bookings/me</code> (cliente),
+              <code>GET | PATCH /bookings/{id}</code>,
+              <code>POST /bookings/{id}/confirm | cancel | complete</code></span
+            >
+          </div>
+          <div class="contract-row">
+            <strong>Logs</strong>
+            <span
+              ><code>GET /logs/?skip=&amp;limit=&amp;username=&amp;method=&amp;path=&amp;status_code=&amp;start=&amp;end=</code></span
+            >
+          </div>
+
+          <h3 class="h5 mt-4">Perfis</h3>
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Perfil</th>
+                  <th>Uso em aula</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge text-bg-success">cliente</span></td>
+                  <td>Consulta itens e categorias, cria reserva para si e vê as próprias em <code>GET /bookings/me</code>.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge text-bg-warning">locador</span></td>
+                  <td>
+                    Gerencia categorias, itens e reservas do próprio tenant e consulta os usuários dele.
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="badge text-bg-dark">admin</span></td>
+                  <td>
+                    Global: único que vê tenants, cria/edita usuários e lê logs. Nas listagens precisa informar <code>?tenant_id=</code>.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-top bg-white py-4 text-center text-secondary">
+      <span>Template genérico de locação (whitelabel).</span>
+      <span class="mx-2 d-none d-sm-inline">|</span>
+      <span>Contrato HTTP do sistema-locacoes-turma-K2.</span>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

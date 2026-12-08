@@ -1,0 +1,13 @@
+{
+  "name": "biblioteca-integrada-exemplo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Exemplo isolado de biblioteca com front-end e back-end usando contrato whitelabel.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
